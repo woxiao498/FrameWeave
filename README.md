@@ -61,6 +61,7 @@ Windows x64 · 中文画面搜索 · 本地推理 · MP4 导出
 npm ci --ignore-scripts
 npm test
 npm run build
+node --test tests/package.test.js
 ```
 
 构建会生成 `dist/镜织.exe` 和 `dist/FrameWeave`。若要在源码目录启动或运行模型测试，按 [依赖说明](docs/credits.md) 准备本地文件，再执行 `npm start` 或 `npm run test:demo`。
