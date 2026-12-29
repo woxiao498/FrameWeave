@@ -1,0 +1,19 @@
+{
+  "name": "frameweave",
+  "version": "1.0.0",
+  "description": "镜织 · 中文本地视频粗剪工具",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "bin\\FrameWeave.exe",
+    "test": "node --test tests/commands.test.js tests/logic.test.js",
+    "test:demo": "node tests/search-demo.js",
+    "build": "node scripts/build.js"
+  },
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "jpeg-js": "0.4.4",
+    "onnxruntime-node": "1.31.1"
+  }
+}

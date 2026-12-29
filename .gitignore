@@ -1,0 +1,27 @@
+# Local workspaces, media and export caches
+/data/
+/dist/
+/.cache/
+/node_modules/
+/engine/node_modules/
+/engine/model/*.onnx*
+/engine/*.exe
+/engine/*.dll
+/bin/*
+!/bin/resources/
+/bin/resources/*
+!/bin/resources/app/
+*.part
+*.log
+*.zip
+*.exe
+*.dll
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+/导出/
+*.mp4
+!/demo/远方.mp4

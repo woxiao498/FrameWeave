@@ -1,0 +1,72 @@
+{
+  "id": "demo",
+  "title": "山海之间",
+  "ids": [
+    "demo"
+  ],
+  "prompt": "金色的雪山，秋天的森林公路，海浪拍打礁石，海边张开双臂的人，银河星空",
+  "seconds": 3,
+  "clips": [
+    {
+      "id": "demo",
+      "frame": 23,
+      "start": 21,
+      "duration": 3,
+      "sim": 0.44972363491168477,
+      "score": 0.4493903015783514,
+      "lo": 18,
+      "hi": 24,
+      "label": "金色的雪山",
+      "check": false
+    },
+    {
+      "id": "demo",
+      "frame": 10,
+      "start": 8.5,
+      "duration": 3,
+      "sim": 0.47178420094499696,
+      "score": 0.47178420094499696,
+      "lo": 6,
+      "hi": 12,
+      "label": "秋天的森林公路",
+      "check": false
+    },
+    {
+      "id": "demo",
+      "frame": 4,
+      "start": 2.5,
+      "duration": 3,
+      "sim": 0.4514062001174982,
+      "score": 0.4514062001174982,
+      "lo": 0,
+      "hi": 6,
+      "label": "海浪拍打礁石",
+      "check": false
+    },
+    {
+      "id": "demo",
+      "frame": 26,
+      "start": 24.5,
+      "duration": 3,
+      "sim": 0.486842007272737,
+      "score": 0.486842007272737,
+      "lo": 24,
+      "hi": 30,
+      "label": "海边张开双臂的人",
+      "check": false
+    },
+    {
+      "id": "demo",
+      "frame": 30,
+      "start": 30,
+      "duration": 3,
+      "sim": 0.45208855203899656,
+      "score": 0.45108855203899656,
+      "lo": 30,
+      "hi": 36,
+      "label": "银河星空",
+      "check": false
+    }
+  ],
+  "vertical": false
+}

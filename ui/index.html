@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; media-src file:; script-src 'self'; connect-src 'none'">
+<title>镜织 · FrameWeave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.svg" width="34"><b>镜织</b></div>
+  <span class="divider"></span>
+  <button id="projects"><b id="projectTitle">山海之间</b><span id="demoTag">示例</span><i data-i="chevron-down"></i></button>
+  <span id="saved"></span>
+  <div class="spacer"></div>
+  <div class="tag"><span></span>本机 AI</div>
+  <button id="help" class="icon" title="使用帮助  F1" aria-label="使用帮助"><i data-i="circle-help"></i></button>
+  <button id="import" class="outline"><i data-i="plus"></i>导入素材</button>
+  <button id="export" class="primary"><i data-i="arrow-up-right"></i>导出成片</button>
+  <div class="system"><button id="min" title="最小化"><i data-i="minus"></i></button><button id="max" title="最大化 / 还原"><i data-i="square"></i></button><button id="close" title="关闭"><i data-i="x"></i></button></div>
+</header>
+<main>
+  <aside>
+    <nav><button id="director" class="active"><i data-i="sparkles"></i>AI 分镜</button>
+      <button id="library"><i data-i="folder-open"></i>素材库 <span id="count"></span></button></nav>
+    <section id="board">
+      <div class="compose">
+        <textarea id="prompt" maxlength="1000" spellcheck="false" aria-label="分镜描述" placeholder="写下你想要的画面，用逗号或换行分镜。&#10;比如：雪山，森林公路，海浪 4 秒"></textarea>
+        <div class="composeActions">
+          <label title="每镜默认时长"><i data-i="clock-3"></i><select id="seconds" aria-label="每镜时长"></select><i data-i="chevron-down"></i></label>
+          <button id="generate" class="primary"><i data-i="wand-sparkles"></i>生成粗剪</button>
+        </div>
+      </div>
+      <div class="listTitle"><b>镜头清单</b><span id="shotCount"></span><div class="spacer"></div><button id="addShot" title="添加镜头"><i data-i="plus"></i>添加镜头</button></div>
+      <div id="shots" class="scroll"></div>
+    </section>
+    <section id="assets" hidden>
+      <button id="browse"><i data-i="folder-plus"></i>选择视频或拖入窗口</button>
+      <div id="sources" class="scroll"></div>
+    </section>
+  </aside>
+  <section id="monitor">
+    <div class="panelTitle"><i data-i="clapperboard"></i><b>成片预览</b><div class="spacer"></div>
+      <button id="ratio" title="切换横屏 / 竖屏"></button>
+      <button id="fullscreen" class="icon" title="放大预览  F"><i data-i="maximize"></i></button>
+    </div>
+    <div id="stage">
+      <div id="frame"><video id="v1" playsinline preload="auto"></video><video id="v2" playsinline preload="auto" hidden></video></div>
+      <div id="empty" hidden></div>
+    </div>
+    <footer>
+      <div class="time"><span id="now">00:00.0</span><span class="slash">/</span><span id="duration">00:00.0</span></div>
+      <div class="transport">
+        <button class="icon" id="back" title="上一镜  ←"><i data-i="skip-back"></i></button>
+        <button id="play" title="播放 / 暂停  空格"><i data-i="play"></i></button>
+        <button class="icon" id="next" title="下一镜  →"><i data-i="skip-forward"></i></button>
+      </div>
+      <div class="sound"><button id="loop" class="icon" title="循环播放"><i data-i="repeat"></i></button>
+        <button class="icon" id="mute" title="原声开关"><i data-i="volume-2"></i></button></div>
+    </footer>
+  </section>
+</main>
+<section id="timeline">
+  <div class="tools">
+    <i data-i="layers-3"></i><b>时间线</b>
+    <button id="revise" title="用一句话改动现有镜头  Ctrl + K"><i data-i="sparkles"></i>一句话改片 <kbd>Ctrl K</kbd></button>
+    <span class="divider"></span>
+    <button class="icon" id="undo" title="撤销  Ctrl Z"><i data-i="undo-2"></i></button>
+    <button class="icon" id="redo" title="重做  Ctrl Y"><i data-i="redo-2"></i></button>
+    <span class="divider"></span>
+    <button id="trim" title="调整入点和时长  T"><i data-i="scissors"></i>修剪</button>
+    <button id="swap" title="搜索并替换当前镜头  R"><i data-i="replace"></i>替换</button>
+    <button class="icon" id="remove" title="移除当前镜头  Delete"><i data-i="trash-2"></i></button>
+    <div class="spacer"></div>
+    <span id="timelineInfo"></span>
+    <button class="icon" id="zoomOut" title="缩小"><i data-i="minus"></i></button>
+    <input id="zoom" type="range" aria-label="时间线缩放" min="1" max="5" step=".25" value="1">
+    <button class="icon" id="zoomIn" title="放大"><i data-i="plus"></i></button>
+  </div>
+  <div id="trackScroll"><div id="track">
+    <div id="ruler"></div>
+    <div id="strip"></div>
+    <div id="needle"></div>
+  </div></div>
+</section>
+<dialog id="modal"></dialog>
+<div id="cover" hidden><div><i data-i="folder-plus"></i>松开以导入视频</div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
+<script src="../engine/edit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
